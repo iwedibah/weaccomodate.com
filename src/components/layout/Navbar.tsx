@@ -38,9 +38,10 @@ export default function Navbar() {
           <Image
             src="/images/logo.png"
             alt="WeAccommodate"
-            width={180}
-            height={48}
-            className="h-10 w-auto object-contain"
+            width={240}
+            height={64}
+            className="h-12 sm:h-14 w-auto object-contain"
+            style={{ mixBlendMode: 'screen' }}
             priority
           />
         </Link>

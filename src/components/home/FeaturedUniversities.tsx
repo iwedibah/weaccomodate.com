@@ -11,7 +11,7 @@ const universities = [
     fullName: 'Federal Univ. of Technology, Owerri',
     state: 'Imo',
     listings: 148,
-    image: '/images/universities/futo-gate.jpg',
+    image: '/images/universities/futo-campus.jpg',
     slug: 'futo',
   },
   {
@@ -94,7 +94,7 @@ function GatePlaceholder({ name }: { name: string }) {
 
 export default function FeaturedUniversities() {
   return (
-    <section className="py-28 relative">
+    <section className="py-20 sm:py-28 relative">
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{ background: 'linear-gradient(to right, transparent, rgba(170,255,0,0.15), transparent)' }}
@@ -105,7 +105,7 @@ export default function FeaturedUniversities() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex items-end justify-between mb-14 flex-wrap gap-4"
+          className="flex items-end justify-between mb-10 sm:mb-14 flex-wrap gap-4"
         >
           <div>
             <span className="text-[#AAFF00] text-xs font-mono font-medium tracking-widest uppercase">

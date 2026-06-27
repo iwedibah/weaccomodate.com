@@ -157,9 +157,10 @@ export default function Footer() {
               <Image
                 src="/images/logo.png"
                 alt="WeAccommodate"
-                width={160}
-                height={42}
-                className="h-10 w-auto object-contain"
+                width={200}
+                height={54}
+                className="h-12 w-auto object-contain"
+                style={{ mixBlendMode: 'screen' }}
               />
             </div>
             <p className="text-[#555] text-sm leading-relaxed mb-4">
