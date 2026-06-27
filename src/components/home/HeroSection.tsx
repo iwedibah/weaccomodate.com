@@ -35,28 +35,17 @@ export default function HeroSection() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-32 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
 
-        {/* LEFT — Hero Image */}
+        {/* RIGHT — Hero Image (appears second in DOM = right column on desktop) */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 0.7 }}
-          className="relative order-2 lg:order-1"
+          className="relative order-2"
         >
           <div className="relative rounded-2xl overflow-hidden" style={{ aspectRatio: '4/3' }}>
             {/* Hero image — replace src with generated image */}
             <div className="absolute inset-0 bg-[#111] flex items-center justify-center">
-              <Image
-                src="/images/hero/hero-main.jpg"
-                alt="Modern student accommodation in Nigeria"
-                fill
-                className="object-cover"
-                priority
-                onError={(e) => {
-                  // Fallback to CSS illustration if image not loaded
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-              {/* CSS fallback illustration */}
+              {/* CSS fallback illustration (behind real image) */}
               <div
                 className="absolute inset-0 flex items-end"
                 style={{
@@ -89,6 +78,16 @@ export default function HeroSection() {
                     style={{ background: 'linear-gradient(to top, rgba(170,255,0,0.07), transparent)' }} />
                 </div>
               </div>
+              <Image
+                src="/images/hero/hero-main.jpg"
+                alt="Modern student accommodation in Nigeria"
+                fill
+                className="object-cover z-10"
+                priority
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none';
+                }}
+              />
             </div>
 
             {/* Gradient overlay on right edge to blend into bg */}
@@ -128,8 +127,8 @@ export default function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* RIGHT — Text content */}
-        <div className="order-1 lg:order-2">
+        {/* LEFT — Text content (appears first in DOM = left column on desktop) */}
+        <div className="order-1">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}

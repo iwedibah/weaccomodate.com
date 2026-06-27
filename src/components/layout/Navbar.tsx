@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -33,13 +34,15 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-[#AAFF00] flex items-center justify-center group-hover:glow-accent transition-all">
-            <span className="text-black font-bold text-sm font-mono">W</span>
-          </div>
-          <span className="font-heading font-semibold text-[#EFEFEF] text-lg tracking-tight">
-            We<span className="text-[#AAFF00]">Accommodate</span>
-          </span>
+        <Link href="/" className="flex items-center group">
+          <Image
+            src="/images/logo.png"
+            alt="WeAccommodate"
+            width={180}
+            height={48}
+            className="h-10 w-auto object-contain"
+            priority
+          />
         </Link>
 
         {/* Desktop links */}

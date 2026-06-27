@@ -23,15 +23,7 @@ export default function LandlordCTA() {
 
             {/* LEFT — Image */}
             <div className="relative min-h-[420px] lg:min-h-0">
-              {/* Replace with generated image */}
-              <Image
-                src="/images/sections/landlord-cta.jpg"
-                alt="Landlord listing property on WeAccommodate"
-                fill
-                className="object-cover"
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-              />
-              {/* CSS fallback */}
+              {/* CSS fallback (behind real image) */}
               <div
                 className="absolute inset-0 flex items-center justify-center"
                 style={{
@@ -66,6 +58,13 @@ export default function LandlordCTA() {
                   </div>
                 </div>
               </div>
+              <Image
+                src="/images/sections/landlord-cta.jpg"
+                alt="Landlord listing property on WeAccommodate"
+                fill
+                className="object-cover z-10"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+              />
             </div>
 
             {/* RIGHT — Text */}

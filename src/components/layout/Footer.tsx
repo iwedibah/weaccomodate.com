@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
 const footerLinks = {
@@ -152,13 +153,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-[#AAFF00] flex items-center justify-center">
-                <span className="text-black font-bold text-sm font-mono">W</span>
-              </div>
-              <span className="font-heading font-semibold text-[#EFEFEF] text-lg">
-                We<span className="text-[#AAFF00]">Accommodate</span>
-              </span>
+            <div className="flex items-center mb-4">
+              <Image
+                src="/images/logo.png"
+                alt="WeAccommodate"
+                width={160}
+                height={42}
+                className="h-10 w-auto object-contain"
+              />
             </div>
             <p className="text-[#555] text-sm leading-relaxed mb-4">
               Purpose-built for students studying in Nigeria — Nigerians and international students alike. Verified listings near every major university, polytechnic, and college.

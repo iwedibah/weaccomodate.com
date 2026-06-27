@@ -150,19 +150,19 @@ export default function FeaturedUniversities() {
               >
                 {/* Gate image */}
                 <div className="relative w-full h-44 overflow-hidden">
+                  {/* Fallback illustration (behind the real image) */}
+                  <div className="absolute inset-0">
+                    <GatePlaceholder name={uni.name} />
+                  </div>
                   <Image
                     src={uni.image}
                     alt={`${uni.name} front gate`}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105 z-10"
                     onError={(e) => {
                       (e.target as HTMLImageElement).style.display = 'none';
                     }}
                   />
-                  {/* Fallback illustration */}
-                  <div className="absolute inset-0">
-                    <GatePlaceholder name={uni.name} />
-                  </div>
                   {/* Dark gradient overlay bottom */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-transparent to-transparent" />
                   {/* State badge */}
