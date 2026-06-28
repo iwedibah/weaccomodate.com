@@ -124,3 +124,90 @@ h1, h2, h3, h4, h5, h6 {
   background-image: radial-gradient(circle, rgba(170,255,0,0.12) 1px, transparent 1px);
   background-size: 28px 28px;
 }
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+[data-theme="light"] {
+  --bg-primary: #F4F6F0;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EAEDE4;
+  --text-primary: #111827;
+  --text-muted: #6B7280;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --accent-glow: rgba(80, 140, 0, 0.12);
+  --accent-glow-sm: rgba(80, 140, 0, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="light"] body {
+  background-color: #F4F6F0;
+  color: #111827;
+}
+
+/* Navbar glass in light mode */
+[data-theme="light"] .glass {
+  background: rgba(244, 246, 240, 0.88) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dot grid lighter in light mode */
+[data-theme="light"] .dot-grid {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+}
+
+/* ── Dark bg overrides ── */
+[data-theme="light"] .bg-\[\#080808\] { background-color: #F4F6F0 !important; }
+[data-theme="light"] .bg-\[\#0e0e0e\] { background-color: #F4F6F0 !important; }
+[data-theme="light"] .bg-\[\#0d0d0d\] { background-color: #F4F6F0 !important; }
+[data-theme="light"] .bg-\[\#111\]    { background-color: #FFFFFF !important; }
+[data-theme="light"] .bg-\[\#111111\] { background-color: #FFFFFF !important; }
+[data-theme="light"] .bg-\[\#191919\] { background-color: #EAEDE4 !important; }
+[data-theme="light"] .bg-\[\#1a1a1a\] { background-color: #EAEDE4 !important; }
+
+/* ── Text colour overrides ── */
+[data-theme="light"] .text-\[\#EFEFEF\] { color: #111827 !important; }
+[data-theme="light"] .text-\[\#efefef\] { color: #111827 !important; }
+[data-theme="light"] .text-\[\#777\]    { color: #6B7280 !important; }
+[data-theme="light"] .text-\[\#777777\] { color: #6B7280 !important; }
+[data-theme="light"] .text-\[\#666\]    { color: #6B7280 !important; }
+[data-theme="light"] .text-\[\#555\]    { color: #9CA3AF !important; }
+[data-theme="light"] .text-\[\#444\]    { color: #9CA3AF !important; }
+[data-theme="light"] .text-\[\#888\]    { color: #6B7280 !important; }
+
+/* Accent text on light bg needs darker shade for readability */
+[data-theme="light"] .text-\[\#AAFF00\] { color: #4A7000 !important; }
+[data-theme="light"] .text-\[\#aaff00\] { color: #4A7000 !important; }
+
+/* Keep accent bg (buttons, badges) — lime green looks great on light too */
+
+/* ── Border overrides ── */
+[data-theme="light"] .border-\[rgba\(170\2c255\2c0\2c0\.08\)\]  { border-color: rgba(0,0,0,0.08) !important; }
+[data-theme="light"] .border-\[rgba\(170\2c255\2c0\2c0\.12\)\]  { border-color: rgba(0,0,0,0.10) !important; }
+[data-theme="light"] .border-\[rgba\(170\2c255\2c0\2c0\.15\)\]  { border-color: rgba(0,0,0,0.12) !important; }
+[data-theme="light"] .border-\[rgba\(170\2c255\2c0\2c0\.2\)\]   { border-color: rgba(0,0,0,0.14) !important; }
+[data-theme="light"] .border-\[rgba\(170\2c255\2c0\2c0\.25\)\]  { border-color: rgba(0,0,0,0.16) !important; }
+[data-theme="light"] .border-\[rgba\(170\2c255\2c0\2c0\.3\)\]   { border-color: rgba(0,0,0,0.18) !important; }
+
+/* ── Gradient overlay bg overrides ── */
+[data-theme="light"] .bg-\[rgba\(170\2c255\2c0\2c0\.03\)\]  { background-color: rgba(0,0,0,0.02) !important; }
+[data-theme="light"] .bg-\[rgba\(170\2c255\2c0\2c0\.05\)\]  { background-color: rgba(0,0,0,0.03) !important; }
+[data-theme="light"] .bg-\[rgba\(170\2c255\2c0\2c0\.07\)\]  { background-color: rgba(0,0,0,0.04) !important; }
+[data-theme="light"] .bg-\[rgba\(170\2c255\2c0\2c0\.08\)\]  { background-color: rgba(0,0,0,0.04) !important; }
+[data-theme="light"] .bg-\[rgba\(170\2c255\2c0\2c0\.12\)\]  { background-color: rgba(0,0,0,0.05) !important; }
+
+/* gradient-border on light */
+[data-theme="light"] .gradient-border::before {
+  background: linear-gradient(135deg, rgba(0,0,0,0.15), transparent 50%, rgba(0,0,0,0.05));
+}
+
+/* Hero gradient overlays — hide on light (not needed) */
+[data-theme="light"] .hero-blend-overlay { display: none !important; }
+
+/* Section divider lines */
+[data-theme="light"] .h-px { background: rgba(0,0,0,0.08) !important; }
+
+/* Scrollbar in light mode */
+[data-theme="light"] ::-webkit-scrollbar-track { background: #F4F6F0; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); }

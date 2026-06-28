@@ -178,15 +178,11 @@ export default function HeroSection() {
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
 
-            {/* Blend gradients — all z-20 so they appear above the photo */}
-            {/* Left: strong fade so image melts into the gap between columns (desktop) */}
-            <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#080808] via-[rgba(8,8,8,0.6)] to-transparent z-20 pointer-events-none" />
-            {/* Top: fade upward (mobile: blends with section bg above) */}
-            <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#080808] to-transparent z-20 pointer-events-none" />
-            {/* Bottom */}
-            <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#080808] to-transparent z-20 pointer-events-none" />
-            {/* Right */}
-            <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#080808] to-transparent z-20 pointer-events-none" />
+            {/* Blend gradients — hidden in light mode via .hero-blend-overlay */}
+            <div className="hero-blend-overlay absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#080808] via-[rgba(8,8,8,0.6)] to-transparent z-20 pointer-events-none" />
+            <div className="hero-blend-overlay absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#080808] to-transparent z-20 pointer-events-none" />
+            <div className="hero-blend-overlay absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#080808] to-transparent z-20 pointer-events-none" />
+            <div className="hero-blend-overlay absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#080808] to-transparent z-20 pointer-events-none" />
           </div>
 
           {/* Floating listing card — desktop only */}
@@ -194,17 +190,20 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9 }}
-            className="hidden lg:block absolute -bottom-6 -right-4 glass rounded-xl p-4 gradient-border max-w-[220px]"
+            className="hidden lg:block absolute bottom-5 right-5 glass rounded-2xl p-4 gradient-border w-[210px] z-30"
           >
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse" />
-              <p className="text-[#AAFF00] text-[10px] font-mono">FUTO Area · Available Now</p>
+            <div className="flex items-center gap-2 mb-2.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse flex-shrink-0" />
+              <p className="text-[#AAFF00] text-[10px] font-mono leading-tight">FUTO Area · Available Now</p>
             </div>
-            <p className="text-[#EFEFEF] font-heading font-semibold text-sm leading-snug mb-2">3-Bedroom Flat, Eziobudo</p>
+            <p className="text-[#EFEFEF] font-heading font-semibold text-sm leading-snug mb-2.5">3-Bedroom Flat, Eziobudo</p>
             <div className="flex items-center justify-between">
-              <p className="text-[#AAFF00] font-heading font-bold text-base">₦45,000<span className="text-[#444] text-[10px] font-mono">/mo</span></p>
-              <div className="flex items-center gap-1">
-                <Star size={10} className="fill-[#AAFF00] text-[#AAFF00]" />
+              <p className="text-[#AAFF00] font-heading font-bold text-base leading-none">
+                ₦45,000
+                <span className="text-[#555] text-[10px] font-mono font-normal ml-0.5">/mo</span>
+              </p>
+              <div className="flex items-center gap-1 bg-[rgba(170,255,0,0.08)] rounded-full px-2 py-0.5">
+                <Star size={9} className="fill-[#AAFF00] text-[#AAFF00]" />
                 <span className="text-[#AAFF00] text-[10px] font-mono">4.9</span>
               </div>
             </div>
@@ -215,9 +214,11 @@ export default function HeroSection() {
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1.0 }}
-            className="hidden lg:flex absolute -top-4 -left-4 glass rounded-xl px-3 py-2 gradient-border items-center gap-2"
+            className="hidden lg:flex absolute top-5 left-5 glass rounded-xl px-3 py-2 gradient-border items-center gap-2 z-30"
           >
-            <Shield size={13} className="text-[#AAFF00]" />
+            <div className="w-5 h-5 rounded-full bg-[rgba(170,255,0,0.12)] flex items-center justify-center flex-shrink-0">
+              <Shield size={11} className="text-[#AAFF00]" />
+            </div>
             <span className="text-[#EFEFEF] text-xs font-mono">Landlord Verified</span>
           </motion.div>
         </motion.div>
